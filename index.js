@@ -32,14 +32,16 @@ app.listen(3000, () => {
 
 app.post("/cadastrar", (request, response) => {
     const { titulo, artista, genero, ano, duracao } = request.body
-    const comandoInsert = "INSERT INTO musicas_seunome(titulo, artista, genero, ano, duracao) VALUES (?, ?, ?, ?, ?)"
+
+    const comandoInsert = "INSERT INTO musicas_gabriela(titulo, artista, genero, ano, duracao) VALUES (?, ?, ?, ?, ?)"
+
     sql.query(comandoInsert, [titulo, artista, genero, ano, duracao], (error) => {
-        if(error){
+        if(error) {
             console.log("Erro")
             return
-        } else {
-            response.status(201).json({ mensagem: "Música cadastrada com sucesso!" })
         }
+        
+        response.status(201).json({ mensagem: "Música cadastrada com sucesso!" })
     })
 })
 
